@@ -49,6 +49,7 @@ helm_awx_operator_helm_release_values:
         chown 26:0 /var/lib/pgsql/data
         chmod 700 /var/lib/pgsql/data
       projects_persistence: true
+      projects_storage_size: 100Gi
       task_resource_requirements:
         requests:
           cpu: 500m
@@ -69,6 +70,9 @@ helm_awx_operator_helm_release_values:
         requests:
           cpu: 50m
           memory: 256Mi
+      postgres_storage_requirements:
+        requests:
+          storage: 100Gi
       rsyslog_resource_requirements:
         requests:
           cpu: 50m
